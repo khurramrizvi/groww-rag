@@ -1,0 +1,184 @@
+# Approved sources. The loader fetches ONLY these URLs and never follows links.
+# scheme: canonical scheme name, or "ALL" when the page is not scheme-specific.
+
+# --- Primary: Groww pages (PRD §4.1) ---
+- id: groww-hdfc-amc
+  url: https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+  title: HDFC Mutual Fund (Groww)
+  scheme: ALL
+  category: AMC
+  publisher: groww
+  doc_type: amc_page
+
+- id: hdfc-large-cap
+  url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+  title: HDFC Large Cap Fund Direct Growth (Groww)
+  scheme: HDFC Large Cap Fund
+  category: Large Cap
+  publisher: groww
+  doc_type: scheme_page
+
+- id: hdfc-flexi-cap
+  url: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+  title: HDFC Flexi Cap Direct Plan Growth (Groww)
+  scheme: HDFC Flexi Cap Fund
+  category: Flexi Cap
+  publisher: groww
+  doc_type: scheme_page
+
+- id: hdfc-elss
+  url: https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+  title: HDFC ELSS Tax Saver Fund Direct Plan Growth (Groww)
+  scheme: HDFC ELSS Tax Saver Fund
+  category: ELSS
+  publisher: groww
+  doc_type: scheme_page
+
+- id: hdfc-mid-cap
+  url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+  title: HDFC Mid Cap Fund Direct Growth (Groww)
+  scheme: HDFC Mid Cap Fund
+  category: Mid Cap
+  publisher: groww
+  doc_type: scheme_page
+
+# --- HDFC AMC: scheme pages and documents ---
+- id: amc-elss-fund-facts
+  url: https://files.hdfcfund.com/s3fs-public/Others/2025-05/Fund%20Facts%20-%20HDFC%20ELSS%20Tax%20saver%20_May%2025.pdf
+  title: HDFC ELSS Tax Saver Fund Facts (HDFC MF)
+  scheme: HDFC ELSS Tax Saver Fund
+  category: ELSS
+  publisher: hdfc_amc
+  doc_type: factsheet
+
+- id: amc-elss-kim
+  url: https://files.hdfcfund.com/s3fs-public/KIM/2024-06/KIM%20-%20HDFC%20ELSS%20Tax%20saver%20dated%20June%2028,%202024.pdf
+  title: KIM - HDFC ELSS Tax Saver (HDFC MF)
+  scheme: HDFC ELSS Tax Saver Fund
+  category: ELSS
+  publisher: hdfc_amc
+  doc_type: kim
+
+- id: amc-mid-cap-kim
+  url: https://files.hdfcfund.com/s3fs-public/KIM/2025-11/KIM%20-%20HDFC%20Mid%20Cap%20Fund%20dated%20November%2021,%202025_1.pdf
+  title: KIM - HDFC Mid Cap Fund (HDFC MF)
+  scheme: HDFC Mid Cap Fund
+  category: Mid Cap
+  publisher: hdfc_amc
+  doc_type: kim
+
+- id: amc-flexi-cap-summary
+  url: https://files.hdfcfund.com/s3fs-public/scheme_summary/2026-08/HDFCEQ_1786689286.pdf
+  title: Scheme Summary Document - HDFC Flexi Cap Fund (HDFC MF)
+  scheme: HDFC Flexi Cap Fund
+  category: Flexi Cap
+  publisher: hdfc_amc
+  doc_type: sid
+
+- id: amc-common-equity-kim
+  url: https://files.hdfcfund.com/s3fs-public/2024-09/Common%20Equity%20KIM%20dated%20August%2030,%202024.pdf
+  title: Common Equity KIM (HDFC MF)
+  scheme: ALL
+  category: Equity
+  publisher: hdfc_amc
+  doc_type: kim
+
+- id: amc-factsheet
+  url: https://files.hdfcfund.com/s3fs-public/2026-07/HDFC%20MF%20Factsheet%20-%20June%202026.pdf
+  title: HDFC MF Factsheet - June 2026 (HDFC MF)
+  scheme: ALL
+  category: AMC
+  publisher: hdfc_amc
+  doc_type: factsheet
+  performance_link: true
+  index: false   # link only: mostly return tables for every HDFC fund (PRD FR-7)
+
+- id: cams-capital-gains
+  url: https://www.camsonline.com/Investors/Statements/Capital-Gain&Capital-Loss-statement
+  title: Capital Gain & Loss Statement (CAMS, registrar)
+  scheme: ALL
+  category: Investor Services
+  publisher: cams
+  doc_type: statement_guide
+
+- id: amfi-download-cas
+  url: https://www.amfiindia.com/online-center/download-cas
+  title: Download Consolidated Account Statement (AMFI)
+  scheme: ALL
+  category: Investor Services
+  publisher: amfi
+  doc_type: statement_guide
+
+# --- Regulator / industry education ---
+- id: amfi-mf-booklet
+  url: https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf
+  title: Mutual Funds Made Simple (AMFI)
+  scheme: ALL
+  category: Education
+  publisher: amfi
+  doc_type: investor_education
+  refusal_link: true
+
+- id: amfi-investor-faq
+  url: https://www.amfiindia.com/investor/become-mf-distributor?zoneName=InvestorService
+  title: Investor Service FAQs (AMFI)
+  scheme: ALL
+  category: Education
+  publisher: amfi
+  doc_type: faq
+
+- id: sebi-riskometer-circular
+  url: https://www.sebi.gov.in/sebi_data/attachdocs/1430388883147.pdf
+  title: SEBI circular on Riskometer product labelling (SEBI)
+  scheme: ALL
+  category: Regulation
+  publisher: sebi
+  doc_type: riskometer
+
+- id: amc-large-cap-kim
+  url: https://files.hdfcfund.com/s3fs-public/KIM/2025-05/KIM%20-%20HDFC%20Large%20Cap%20Fund%20dated%20May%2030,%202025.pdf
+  title: KIM - HDFC Large Cap Fund (HDFC MF)
+  scheme: HDFC Large Cap Fund
+  category: Large Cap
+  publisher: hdfc_amc
+  doc_type: kim
+
+- id: amc-large-cap-sid
+  url: https://files.hdfcfund.com/s3fs-public/SID/2025-05/SID%20-%20HDFC%20Large%20Cap%20Fund%20dated%20May%2030,%202025.pdf
+  title: SID - HDFC Large Cap Fund (HDFC MF)
+  scheme: HDFC Large Cap Fund
+  category: Large Cap
+  publisher: hdfc_amc
+  doc_type: sid
+
+- id: amc-large-cap-rename
+  url: https://files.hdfcfund.com/s3fs-public/2024-12/1280%20-%20Addendum%20-%20Change%20in%20name%20of%20HDFC%20Top%20100%20Fund%20w.e..f.%20Jan%2001,%202025.pdf
+  title: Addendum - HDFC Top 100 Fund renamed HDFC Large Cap Fund (HDFC MF)
+  scheme: HDFC Large Cap Fund
+  category: Large Cap
+  publisher: hdfc_amc
+  doc_type: sid
+
+- id: sebi-mf-investor-faq
+  url: https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf
+  title: FAQs for Mutual Fund Investors (SEBI)
+  scheme: ALL
+  category: Education
+  publisher: sebi
+  doc_type: faq
+
+- id: kfintech-capital-gains
+  url: https://mfs.kfintech.com/investor/General/CapitalgainsbyEmailid
+  title: Capital Gains Statement by Email (KFintech, registrar)
+  scheme: ALL
+  category: Investor Services
+  publisher: kfintech
+  doc_type: statement_guide
+
+- id: kfintech-investor-charter
+  url: https://mfs.kfintech.com/mfs/Redesign/InvestorCharter/home.html
+  title: Investor Charter (KFintech, registrar)
+  scheme: ALL
+  category: Investor Services
+  publisher: kfintech
+  doc_type: statement_guide

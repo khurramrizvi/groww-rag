@@ -1,0 +1,12 @@
+httpx
+beautifulsoup4
+lxml
+pypdf
+pyyaml
+python-dotenv
+sentence-transformers
+chromadb
+groq
+fastapi
+uvicorn[standard]
+pytest
