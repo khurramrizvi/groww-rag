@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.py": {
-      "includeFiles": "{app/**,rag/**,models/**,data/chroma/**,data/chunks.jsonl,data/raw/manifest.json,sources.yaml}"
+      "includeFiles": "{app/**,rag/**,models/**,data/chroma/**,data/chunks.jsonl,data/facts.json,data/raw/manifest.json,sources.yaml}"
     }
   },
   "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]

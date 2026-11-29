@@ -36,7 +36,7 @@ class GenResult:
 
 @lru_cache(maxsize=1)
 def _client() -> groq.Groq:
-    return groq.Groq(api_key=settings.groq_api_key, timeout=20, max_retries=1)
+    return groq.Groq(api_key=settings.groq_api_key, timeout=20, max_retries=3)  # SDK backs off, honours Retry-After
 
 
 def build_context(chunks: list[RetrievedChunk]) -> str:

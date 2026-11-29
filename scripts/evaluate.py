@@ -4,23 +4,29 @@
 """
 
 import re
+import time
 from datetime import date
 
 import yaml
 
 from rag.config import ROOT
-from rag.guardrails import ADVICE
+from rag.guardrails import ADVICE, BUSY_MESSAGE
 from rag.pipeline import answer, first_sentences
 from rag.sources import load_sources
 
 QUESTIONS = ROOT / "eval" / "questions.yaml"
 REPORT = ROOT / "eval" / "report.md"
-GROUPS = {"answer": "Factual", "about": "About the assistant", "refusal": "Advice / performance", "pii_rejected": "PII", "not_found": "Off-topic"}
+GROUPS = {"answer": "Factual", "about": "About the assistant", "clarify": "Follow-up needs a fund", "refusal": "Advice / performance", "pii_rejected": "PII", "not_found": "Off-topic"}
 
 
 def check(case: dict, scheme_urls: dict[str, set[str]]) -> tuple[dict, list[str]]:
     """expect_source_id names the scheme's Groww page; any approved source for that scheme passes."""
-    r = answer(case["q"])
+    r = answer(case["q"], case.get("context"))
+    for _ in range(3):  # Groq free tier: 8,000 tokens/minute. A "busy" reply is the rate limit, not the answer.
+        if r.answer != BUSY_MESSAGE:
+            break
+        time.sleep(30)
+        r = answer(case["q"], case.get("context"))
     fails = []
     if r.type != case["expect_type"]:
         fails.append(f"type {r.type}")
@@ -38,7 +44,7 @@ def check(case: dict, scheme_urls: dict[str, set[str]]) -> tuple[dict, list[str]
     return r.to_dict(), fails
 
 
-def main():
+def main(args_delay: float = 6.0):
     sources = load_sources()
     scheme_of = {s.id: s.scheme for s in sources}
     scheme_urls = {sid: {s.url for s in sources if s.scheme == scheme} for sid, scheme in scheme_of.items()}
@@ -46,6 +52,7 @@ def main():
     rows, by_group = [], {}
     for case in cases:
         resp, fails = check(case, scheme_urls)
+        time.sleep(args_delay)  # stay inside Groq's free-tier limit of 8,000 tokens a minute
         group = GROUPS[case["expect_type"]]
         ok = not fails
         by_group.setdefault(group, []).append(ok)

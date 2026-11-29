@@ -18,7 +18,7 @@ from dataclasses import asdict, dataclass
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
-from rag.config import CHUNKS_PATH, ROOT, load_chunks  # noqa: F401  (load_chunks re-exported)
+from rag.config import CHUNKS_PATH, FACTS_PATH, ROOT, load_chunks  # noqa: F401  (load_chunks re-exported)
 from rag.embedder import count_tokens, tokenizer
 from rag.groww_fields import extract_amc_info, extract_scheme_fields
 from rag.phase1_loading import load_manifest
@@ -312,4 +312,20 @@ def run_chunking() -> list[Chunk]:
     lengths = [count_tokens(c.text) for c in chunks]
     print(f"\n{len(chunks)} chunks -> {CHUNKS_PATH.relative_to(ROOT)} | "
           f"tokens avg {sum(lengths) / len(lengths):.0f}, max {max(lengths)}")
+    write_facts(manifest)
     return chunks
+
+
+def write_facts(manifest: dict) -> None:
+    """Raw per-fund values (data/facts.json) for answers that list several funds at once."""
+    facts = {}
+    for src in load_sources():
+        entry = manifest.get(src.id)
+        if src.doc_type != "scheme_page" or not entry or entry["status"] != "ok":
+            continue
+        fields, _ = extract_scheme_fields((ROOT / entry["file_path"]).read_text(errors="ignore"))
+        facts[src.scheme] = {"name": fields.get("scheme_name", src.scheme), "source_id": src.id,
+                             "title": src.title, "url": src.url, "fetched_at": entry["fetched_at"],
+                             "fields": fields}
+    FACTS_PATH.write_text(json.dumps(facts, indent=2, ensure_ascii=False))
+    print(f"facts for {len(facts)} funds -> {FACTS_PATH.relative_to(ROOT)}")

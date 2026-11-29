@@ -32,7 +32,7 @@ FIELD_HINTS = [
     (r"\bsip\b", "min_sip"),
     (r"risk", "riskometer"),
     (r"benchmark", "benchmark"),
-    (r"fund manager|managed by|manager", "fund_manager"),
+    (r"fund manager|managed by|manag(e|es|er|ers|ing)\b", "fund_manager"),
     (r"launch|inception", "launch_date"),
     (r"objective", "objective"),
     (r"stamp duty", "stamp_duty"),

@@ -13,6 +13,7 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 MANIFEST_PATH = RAW_DIR / "manifest.json"
 CHUNKS_PATH = DATA_DIR / "chunks.jsonl"
+FACTS_PATH = DATA_DIR / "facts.json"
 SOURCES_PATH = ROOT / "sources.yaml"
 
 
@@ -35,7 +36,7 @@ def _load() -> Settings:
         embed_model=os.getenv("EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2"),
         chroma_path=chroma if chroma.is_absolute() else ROOT / chroma,
         collection=os.getenv("COLLECTION", "hdfc_mf_faq"),
-        top_k=int(os.getenv("TOP_K", "5")),
+        top_k=int(os.getenv("TOP_K", "8")),
         min_similarity=float(os.getenv("MIN_SIMILARITY", "0.35")),
     )
 

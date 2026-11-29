@@ -41,15 +41,22 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="HDFC MF Facts", lifespan=lifespan)
 
 
+class Context(BaseModel):
+    scheme: str | None = Field(default=None, max_length=80)
+    field: str | None = Field(default=None, max_length=40)
+
+
 class Ask(BaseModel):
     question: str = Field(min_length=1, max_length=MAX_QUESTION_CHARS)
+    context: Context | None = None  # fund + fact of the previous answer, for follow-ups
 
 
 @app.post("/api/ask")
 async def ask(body: Ask):
     if not body.question.strip():
         raise HTTPException(422, "Type a question first.")
-    resp = await run_in_threadpool(answer_logged, body.question)
+    context = body.context.model_dump() if body.context else None
+    resp = await run_in_threadpool(answer_logged, body.question, context)
     return resp.to_dict()
 
 

@@ -21,6 +21,7 @@
 
   let busy = false;
   let lastQuestion = "";
+  let lastContext = {}; // fund + fact of the last answer; kept in memory only
 
   const formatDate = (iso) => {
     const d = new Date(`${iso}T00:00:00`);
@@ -49,20 +50,29 @@
   function addResponse(data) {
     const el = tpl("tpl-answer");
     el.querySelector(".answer-text").textContent = data.answer;
-    const source = el.querySelector(".source");
-    if (!["answer", "about"].includes(data.type)) el.classList.add("is-note");
+    const template = el.querySelector(".source");
+    if (!["answer", "about", "clarify"].includes(data.type)) el.classList.add("is-note");
 
-    if (data.citation) {
-      const link = el.querySelector(".source-link");
-      link.href = data.citation.url;
-      link.textContent = data.citation.title;
-      const parts = [domainOf(data.citation.url)];
-      if (data.last_updated) parts.push(`Last updated from sources: ${formatDate(data.last_updated)}`);
-      else if (data.type !== "answer") parts.push("Learn more from this official source");
-      el.querySelector(".source-meta").textContent = parts.join(". ");
-    } else {
-      source.remove();
-    }
+    // One numbered source line per citation (several when an answer covers several funds).
+    const citations = data.citations?.length ? data.citations : (data.citation ? [data.citation] : []);
+    citations.forEach((cite, i) => {
+      const source = i === 0 ? template : template.cloneNode(true);
+      source.querySelector(".source-num").textContent = String(i + 1);
+      const link = source.querySelector(".source-link");
+      link.href = cite.url;
+      link.textContent = cite.title;
+      const parts = [domainOf(cite.url)];
+      const last = i === citations.length - 1;
+      if (data.last_updated && last) parts.push(`Last updated from sources: ${formatDate(data.last_updated)}`);
+      else if (data.type !== "answer" && last) parts.push("Learn more from this official source");
+      source.querySelector(".source-meta").textContent = parts.join(". ");
+      if (i > 0) el.append(source);
+    });
+    if (!citations.length) template.remove();
+    if (citations.length > 1) el.classList.add("multi-source");
+
+    // Remember the fund and fact so "what about its benchmark?" can follow on.
+    if (data.context) lastContext = { ...lastContext, ...data.context };
     thread.append(el);
   }
 
@@ -107,7 +117,7 @@
       const res = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
+        body: JSON.stringify({ question, context: lastContext }),
       });
       thinking.remove();
       if (res.status === 422) {

@@ -83,3 +83,51 @@
   expect_type: about
 - q: When was your data last updated?
   expect_type: about
+
+# --- Follow-ups (4): context = the previous answer's fund ---
+- q: What about its benchmark?
+  context: {scheme: HDFC Mid Cap Fund}
+  expect_type: answer
+  expect_source_id: hdfc-mid-cap
+- q: and the lock-in?
+  context: {scheme: HDFC ELSS Tax Saver Fund}
+  expect_type: answer
+  expect_source_id: hdfc-elss
+- q: What about its benchmark?
+  expect_type: clarify
+- q: what about flexi cap?
+  context: {scheme: HDFC Mid Cap Fund, field: expense_ratio}
+  expect_type: answer
+  expect_source_id: hdfc-flexi-cap
+
+# --- Several funds (3) ---
+- q: Expense ratio of all 4 funds
+  expect_type: answer
+- q: What is the exit load of HDFC Large Cap and HDFC Mid Cap?
+  expect_type: answer
+- q: Which HDFC fund has the lowest expense ratio?
+  expect_type: answer
+
+# --- New advice / performance phrasings (3) ---
+- q: Is HDFC ELSS good for tax saving?
+  expect_type: refusal
+- q: Has HDFC Flexi Cap beaten its benchmark?
+  expect_type: refusal
+- q: How much tax will I save with ELSS?
+  expect_type: refusal
+
+# --- Specific not-found (3) ---
+- q: What is the NAV of HDFC ELSS today?
+  expect_type: not_found
+- q: Expense ratio of SBI Bluechip?
+  expect_type: not_found
+- q: What is HDFC Balanced Advantage exit load?
+  expect_type: not_found
+
+# --- Search recall (3) ---
+- q: What is the tax benefit of ELSS?
+  expect_type: answer
+- q: Can I appoint a nominee for my mutual fund?
+  expect_type: answer
+- q: How is exit load calculated?
+  expect_type: answer

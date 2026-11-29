@@ -1,0 +1,98 @@
+{
+  "HDFC Large Cap Fund": {
+    "name": "HDFC Large Cap Fund Direct Growth",
+    "source_id": "hdfc-large-cap",
+    "title": "HDFC Large Cap Fund Direct Growth (Groww)",
+    "url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "fetched_at": "2026-11-29",
+    "fields": {
+      "scheme_name": "HDFC Large Cap Fund Direct Growth",
+      "expense_ratio": "0.99",
+      "exit_load": "Exit load of 1% if redeemed within 1 year",
+      "min_sip": "100",
+      "min_lumpsum": "100",
+      "lock_in": "No lock-in",
+      "riskometer": "Very High",
+      "benchmark": "NIFTY 100 Total Return Index",
+      "fund_manager": "Rahul Baijal, Dhruv Muchhal",
+      "launch_date": "01-Jan-2013",
+      "category": "Large Cap",
+      "objective": "The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Large-Cap companies.",
+      "plan": "Direct",
+      "registrar": "Cams",
+      "stamp_duty": "0.005% (from July 1st, 2020)"
+    }
+  },
+  "HDFC Flexi Cap Fund": {
+    "name": "HDFC Flexi Cap Direct Plan Growth",
+    "source_id": "hdfc-flexi-cap",
+    "title": "HDFC Flexi Cap Direct Plan Growth (Groww)",
+    "url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+    "fetched_at": "2026-11-29",
+    "fields": {
+      "scheme_name": "HDFC Flexi Cap Direct Plan Growth",
+      "expense_ratio": "0.74",
+      "exit_load": "Exit load of 1% if redeemed within 1 year",
+      "min_sip": "100",
+      "min_lumpsum": "100",
+      "lock_in": "No lock-in",
+      "riskometer": "Very High",
+      "benchmark": "NIFTY 500 Total Return Index",
+      "fund_manager": "Dhruv Muchhal, Amit Ganatra",
+      "launch_date": "01-Jan-2013",
+      "category": "Flexi Cap",
+      "objective": "The scheme seeks to generate capital appreciation / income from a portfolio, predominantly invested in equity & equity related instruments.",
+      "plan": "Direct",
+      "registrar": "Cams",
+      "stamp_duty": "0.005% (from July 1st, 2020)"
+    }
+  },
+  "HDFC ELSS Tax Saver Fund": {
+    "name": "HDFC ELSS Tax Saver Fund Direct Plan Growth",
+    "source_id": "hdfc-elss",
+    "title": "HDFC ELSS Tax Saver Fund Direct Plan Growth (Groww)",
+    "url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+    "fetched_at": "2026-11-29",
+    "fields": {
+      "scheme_name": "HDFC ELSS Tax Saver Fund Direct Plan Growth",
+      "expense_ratio": "1.18",
+      "exit_load": "Nil",
+      "min_sip": "500",
+      "min_lumpsum": "500",
+      "lock_in": "3 years",
+      "riskometer": "Very High",
+      "benchmark": "NIFTY 500 Total Return Index",
+      "fund_manager": "Amar Kalkundrikar, Dhruv Muchhal",
+      "launch_date": "01-Jan-2013",
+      "category": "ELSS",
+      "objective": "The scheme seeks to generate capital appreciation / income from a portfolio, comprising predominantly of equity & equity related instruments.",
+      "plan": "Direct",
+      "registrar": "Cams",
+      "stamp_duty": "0.005% (from July 1st, 2020)"
+    }
+  },
+  "HDFC Mid Cap Fund": {
+    "name": "HDFC Mid Cap Fund Direct Growth",
+    "source_id": "hdfc-mid-cap",
+    "title": "HDFC Mid Cap Fund Direct Growth (Groww)",
+    "url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "fetched_at": "2026-11-29",
+    "fields": {
+      "scheme_name": "HDFC Mid Cap Fund Direct Growth",
+      "expense_ratio": "0.73",
+      "exit_load": "Exit load of 1% if redeemed within 1 year.",
+      "min_sip": "100",
+      "min_lumpsum": "100",
+      "lock_in": "No lock-in",
+      "riskometer": "Very High",
+      "benchmark": "NIFTY Midcap 150 Total Return Index",
+      "fund_manager": "Chirag Setalvad, Dhruv Muchhal",
+      "launch_date": "01-Jan-2013",
+      "category": "Mid Cap",
+      "objective": "The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Mid-Cap companies.",
+      "plan": "Direct",
+      "registrar": "Cams",
+      "stamp_duty": "0.005% (from July 1st, 2020)"
+    }
+  }
+}

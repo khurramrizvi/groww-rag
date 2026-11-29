@@ -145,6 +145,7 @@ body {
 }
 .source-link:hover { text-decoration-thickness: 2px; }
 .source-meta { font-size: 13px; color: var(--ink-soft); }
+.msg-answer.multi-source .source + .source { margin-top: 6px; }
 
 /* Refusals and "not found": same structure, calmer ochre note style. */
 .msg-answer.is-note .answer-text {
