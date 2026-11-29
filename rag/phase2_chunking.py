@@ -15,12 +15,11 @@ import json
 import re
 from collections import Counter
 from dataclasses import asdict, dataclass
-from functools import lru_cache
-
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
-from rag.config import CHUNKS_PATH, ROOT, settings
+from rag.config import CHUNKS_PATH, ROOT, load_chunks  # noqa: F401  (load_chunks re-exported)
+from rag.embedder import count_tokens, tokenizer
 from rag.groww_fields import extract_amc_info, extract_scheme_fields
 from rag.phase1_loading import load_manifest
 from rag.sources import Source, load_sources
@@ -58,17 +57,6 @@ class Chunk:
     fetched_at: str
 
 
-@lru_cache(maxsize=1)
-def _tokenizer():
-    from transformers import AutoTokenizer
-
-    return AutoTokenizer.from_pretrained(settings.embed_model)
-
-
-def count_tokens(text: str) -> int:
-    return len(_tokenizer()(text, add_special_tokens=False)["input_ids"])
-
-
 def _chunk(src: Source, entry: dict, chunk_id: str, text: str, field="", page="", scheme=None) -> Chunk:
     return Chunk(chunk_id, text, src.id, src.url, src.title, scheme or src.scheme,
                  src.category, src.doc_type, field, str(page), entry["fetched_at"])
@@ -84,8 +72,8 @@ def _atomize(text: str, max_tokens: int, seps=_SEPARATORS) -> list[str]:
     if count_tokens(text) <= max_tokens:
         return [text]
     if not seps:  # one huge unbroken token run: hard cut
-        ids = _tokenizer()(text, add_special_tokens=False)["input_ids"]
-        return [_tokenizer().decode(ids[i:i + max_tokens]) for i in range(0, len(ids), max_tokens)]
+        ids = tokenizer().encode(text, add_special_tokens=False).ids
+        return [tokenizer().decode(ids[i:i + max_tokens]) for i in range(0, len(ids), max_tokens)]
     sep, rest = seps[0], seps[1:]
     parts = text.split(sep)
     out = []
@@ -325,7 +313,3 @@ def run_chunking() -> list[Chunk]:
     print(f"\n{len(chunks)} chunks -> {CHUNKS_PATH.relative_to(ROOT)} | "
           f"tokens avg {sum(lengths) / len(lengths):.0f}, max {max(lengths)}")
     return chunks
-
-
-def load_chunks() -> list[dict]:
-    return [json.loads(l) for l in CHUNKS_PATH.read_text().splitlines()]

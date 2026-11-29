@@ -1,12 +1,9 @@
-httpx
-beautifulsoup4
-lxml
-pypdf
-pyyaml
-python-dotenv
-sentence-transformers
+# Runtime (what Vercel installs). No PyTorch: embeddings run on ONNX Runtime via chromadb.
 chromadb
-groq
 fastapi
+groq
+httpx
+python-dotenv
+pyyaml
+tokenizers
 uvicorn[standard]
-pytest

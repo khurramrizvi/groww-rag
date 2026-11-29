@@ -15,7 +15,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from rag.config import settings
-from rag.phase3_embedding import INDEX_INFO, get_collection, get_embedder
+from rag.embedder import warm_up
+from rag.phase3_embedding import INDEX_INFO, get_collection
 from rag.pipeline import MAX_QUESTION_CHARS, answer_logged
 
 STATIC = Path(__file__).parent / "static"
@@ -24,7 +25,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    get_embedder()  # load the model and index once, before the first request
+    warm_up()  # load (on Vercel: download) the model and open the index before the first request
     get_collection()
     yield
 

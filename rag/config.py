@@ -42,6 +42,13 @@ def _load() -> Settings:
 
 settings = _load()
 
+
+def load_chunks() -> list[dict]:
+    """Read Phase 2 output (shared by Phase 3 and tests without importing the chunker)."""
+    import json
+
+    return [json.loads(line) for line in CHUNKS_PATH.read_text().splitlines()]
+
 if __name__ == "__main__":
     shown = {k: ("***" if k == "groq_api_key" and v else v) for k, v in vars(settings).items()}
     print(shown)

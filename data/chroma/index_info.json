@@ -1,0 +1,6 @@
+{
+  "model": "all-MiniLM-L6-v2 (ONNX)",
+  "dimension": 384,
+  "chunks": 1243,
+  "built_at": "2026-11-29"
+}

@@ -1,6 +1,8 @@
 .venv/
 .env
-data/
 __pycache__/
 *.pyc
 .pytest_cache/
+# Raw downloads stay local; the built index, chunks and manifest are committed for deployment.
+data/raw/*
+!data/raw/manifest.json

@@ -1,36 +1,40 @@
 """Phase 3 — Embedding.
 
-Encodes every chunk with all-MiniLM-L6-v2 and upserts it into a persistent ChromaDB
-collection (cosine distance). Re-running is idempotent: chunk_id is the vector id.
+Encodes every chunk with all-MiniLM-L6-v2 (ONNX Runtime) and upserts it into a persistent
+ChromaDB collection (cosine distance). Re-running is idempotent: chunk_id is the vector id.
 """
 
 import json
+import shutil
 from datetime import date
 from functools import lru_cache
+from pathlib import Path
 
 import chromadb
 
-from rag.config import settings
-from rag.phase2_chunking import load_chunks
+from rag.config import load_chunks, settings
+from rag.embedder import MODEL_LABEL, ON_VERCEL, embed_texts
 
 BATCH = 256
 INDEX_INFO = settings.chroma_path / "index_info.json"
 
 
-@lru_cache(maxsize=1)
-def get_embedder():
-    from sentence_transformers import SentenceTransformer
-
-    return SentenceTransformer(settings.embed_model)
-
-
-def embed_texts(texts: list[str]) -> list[list[float]]:
-    return get_embedder().encode(texts, batch_size=64, normalize_embeddings=True).tolist()
+def _chroma_dir() -> Path:
+    """On Vercel the deployed files are read-only, so ChromaDB runs from a copy in /tmp."""
+    if not ON_VERCEL:
+        return settings.chroma_path
+    tmp = Path("/tmp/chroma")
+    if not tmp.exists():
+        # copyfile (not copy2) so the copy doesn't inherit read-only permissions; SQLite must write.
+        shutil.copytree(settings.chroma_path, tmp, copy_function=shutil.copyfile)
+        for path in [tmp, *tmp.rglob("*")]:
+            path.chmod(0o755 if path.is_dir() else 0o644)
+    return tmp
 
 
 @lru_cache(maxsize=1)
 def _client():
-    return chromadb.PersistentClient(path=str(settings.chroma_path))
+    return chromadb.PersistentClient(path=str(_chroma_dir()))
 
 
 def get_collection():
@@ -64,8 +68,8 @@ def run_embedding(rebuild: bool = False) -> int:
 
     count = col.count()
     INDEX_INFO.write_text(json.dumps({
-        "model": settings.embed_model,
-        "dimension": get_embedder().get_sentence_embedding_dimension(),
+        "model": MODEL_LABEL,
+        "dimension": len(embed_texts(["x"])[0]),
         "chunks": count,
         "built_at": date.today().isoformat(),
     }, indent=2))

@@ -1,0 +1,7 @@
+.venv
+Docs
+tests
+eval
+scripts
+data/raw/*
+!data/raw/manifest.json
