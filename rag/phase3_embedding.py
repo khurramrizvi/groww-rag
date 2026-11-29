@@ -6,6 +6,8 @@ ChromaDB collection (cosine distance). Re-running is idempotent: chunk_id is the
 
 import json
 import shutil
+import tempfile
+import threading
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -25,18 +27,33 @@ def _chroma_dir() -> Path:
         return settings.chroma_path
     tmp = Path("/tmp/chroma")
     if not tmp.exists():
+        # Copy to a private folder, then rename into place, so a half-copied index is never used.
         # copyfile (not copy2) so the copy doesn't inherit read-only permissions; SQLite must write.
-        shutil.copytree(settings.chroma_path, tmp, copy_function=shutil.copyfile)
-        for path in [tmp, *tmp.rglob("*")]:
+        staging = Path(tempfile.mkdtemp(prefix="chroma-", dir="/tmp")) / "index"
+        shutil.copytree(settings.chroma_path, staging, copy_function=shutil.copyfile)
+        for path in [staging, *staging.rglob("*")]:
             path.chmod(0o755 if path.is_dir() else 0o644)
+        try:
+            staging.rename(tmp)
+        except OSError:  # another process finished first; use its copy
+            pass
+        shutil.rmtree(staging.parent, ignore_errors=True)
     return tmp
 
 
+_lock = threading.Lock()
+
+
 @lru_cache(maxsize=1)
-def _client():
+def _client_unlocked():
     # Telemetry off: no usage events to a third party, and no ID file written to $HOME.
     return chromadb.PersistentClient(path=str(_chroma_dir()),
                                      settings=chromadb.Settings(anonymized_telemetry=False))
+
+
+def _client():
+    with _lock:  # one copy and one client per process, even with concurrent first requests
+        return _client_unlocked()
 
 
 def get_collection():
