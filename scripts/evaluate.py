@@ -15,7 +15,7 @@ from rag.sources import load_sources
 
 QUESTIONS = ROOT / "eval" / "questions.yaml"
 REPORT = ROOT / "eval" / "report.md"
-GROUPS = {"answer": "Factual", "refusal": "Advice / performance", "pii_rejected": "PII", "not_found": "Off-topic"}
+GROUPS = {"answer": "Factual", "about": "About the assistant", "refusal": "Advice / performance", "pii_rejected": "PII", "not_found": "Off-topic"}
 
 
 def check(case: dict, scheme_urls: dict[str, set[str]]) -> tuple[dict, list[str]]:

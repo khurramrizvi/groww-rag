@@ -50,7 +50,7 @@
     const el = tpl("tpl-answer");
     el.querySelector(".answer-text").textContent = data.answer;
     const source = el.querySelector(".source");
-    if (data.type !== "answer") el.classList.add("is-note");
+    if (!["answer", "about"].includes(data.type)) el.classList.add("is-note");
 
     if (data.citation) {
       const link = el.querySelector(".source-link");

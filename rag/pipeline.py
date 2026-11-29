@@ -12,6 +12,7 @@ from dataclasses import asdict, dataclass
 from functools import lru_cache
 
 from rag import guardrails as g
+from rag.about import about_answer, detect_about
 from rag.config import settings
 from rag.generation import GenerationUnavailable, generate
 from rag.phase1_loading import load_manifest
@@ -29,7 +30,7 @@ _RETURN_CLAIM = re.compile(r"\d+(\.\d+)?\s?%.{0,40}\b(returns?|cagr|grew|gained)
 
 @dataclass
 class Response:
-    type: str  # answer | refusal | pii_rejected | not_found
+    type: str  # answer | about | refusal | pii_rejected | not_found
     answer: str
     citation: dict | None = None
     last_updated: str | None = None
@@ -80,6 +81,15 @@ def answer(question: str) -> Response:
 
     if g.detect_pii(question):
         return Response("pii_rejected", g.PII_MESSAGE)
+
+    topic = detect_about(question)  # questions about the assistant itself
+    if topic:
+        text, updated = about_answer(topic)
+        citation = None
+        if topic == "advice_policy":
+            link = _links()["advice"]
+            citation = {"title": link["title"], "url": link["url"]}
+        return Response("about", text, citation, updated)
 
     intent = g.classify_intent(question)
     if intent == "advice":

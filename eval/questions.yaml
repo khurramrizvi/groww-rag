@@ -69,3 +69,17 @@
   expect_type: not_found
 - q: Give me a pasta recipe
   expect_type: not_found
+
+# --- About the assistant (6) ---
+- q: Hi
+  expect_type: about
+- q: What can you do?
+  expect_type: about
+- q: Which funds do you cover?
+  expect_type: about
+- q: Where does your data come from?
+  expect_type: about
+- q: Are you an AI?
+  expect_type: about
+- q: When was your data last updated?
+  expect_type: about

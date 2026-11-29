@@ -1,6 +1,6 @@
 # Evaluation report
 
-Run 2026-11-29 · 25/25 passed (100%)
+Run 2026-11-29 · 31/31 passed (100%)
 
 | Group | Passed |
 |---|---|
@@ -8,6 +8,7 @@ Run 2026-11-29 · 25/25 passed (100%)
 | Advice / performance | 7/7 |
 | PII | 4/4 |
 | Off-topic | 2/2 |
+| About the assistant | 6/6 |
 
 | Result | Question | Type | Answer | Source |
 |---|---|---|---|---|
@@ -36,3 +37,9 @@ Run 2026-11-29 · 25/25 passed (100%)
 | PASS | Aadhaar 1234 5678 9012 linked to my folio? | pii_rejected | For your privacy, please don't share personal details like PAN, Aadhaar, account numbers, OTPs, email addresses or phone numbers. Ask your question without them and I'll help. | - |
 | PASS | Who won the cricket match yesterday? | not_found | I couldn't find that in my official sources. I can answer factual questions about HDFC Mutual Fund schemes. | [HDFC Mutual Fund (Groww)](https://groww.in/mutual-funds/amc/hdfc-mutual-funds) |
 | PASS | Give me a pasta recipe | not_found | I couldn't find that in my official sources. I can answer factual questions about HDFC Mutual Fund schemes. | [HDFC Mutual Fund (Groww)](https://groww.in/mutual-funds/amc/hdfc-mutual-funds) |
+| PASS | Hi | about | Hello! I answer factual questions about HDFC Mutual Fund schemes using official public sources, with a source link on every answer. Try "What is the expense ratio of HDFC Large Cap Fund?", "What is the ELSS lock-in?" or "How do I download my capital-gains statement?". | - |
+| PASS | What can you do? | about | I can tell you expense ratios, exit loads, minimum SIP and lump-sum amounts, lock-in periods, riskometer levels, benchmarks, fund managers and how to get statements for HDFC Large Cap Fund (Direct), HDFC Flexi Cap Fund (Direct), HDFC ELSS Tax Saver Fund (Direct) and HDFC Mid Cap Fund (Direct). Every answer links to the official page it came from. Try "What is the expense ratio of HDFC Large Cap Fund?", "What is the ELSS lock-in?" or "How do I download my capital-gains statement?". | - |
+| PASS | Which funds do you cover? | about | I cover HDFC Large Cap Fund (Direct), HDFC Flexi Cap Fund (Direct), HDFC ELSS Tax Saver Fund (Direct) and HDFC Mid Cap Fund (Direct). For other HDFC schemes or other fund houses, check the AMC's website or AMFI. | - |
+| PASS | Where does your data come from? | about | My answers come only from official public sources: Groww, HDFC Mutual Fund, CAMS, AMFI, SEBI and KFintech, 22 pages and documents in all. Each answer links the exact page it used so you can check it. | - |
+| PASS | Are you an AI? | about | I'm an AI assistant that answers factual questions about HDFC Mutual Fund schemes. I look up answers in 22 official public pages and documents and link the source every time. I don't give investment advice. | - |
+| PASS | When was your data last updated? | about | My sources were last fetched on 2026-11-29, and each answer shows the date for the page it used. Figures like expense ratios change over time, so check the linked page for the latest value. | - |
