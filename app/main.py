@@ -23,10 +23,18 @@ STATIC = Path(__file__).parent / "static"
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
 
 
+log = logging.getLogger("mf_faq")
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    warm_up()  # load (on Vercel: download) the model and open the index before the first request
-    get_collection()
+    # Load (on Vercel: download) the model and open the index before the first request.
+    # A failure here is logged, not fatal: requests retry the load and /api/health reports it.
+    try:
+        warm_up()
+        get_collection()
+    except Exception:
+        log.exception("warm-up failed")
     yield
 
 
@@ -48,8 +56,15 @@ async def ask(body: Ask):
 @app.get("/api/health")
 def health():
     info = json.loads(INDEX_INFO.read_text()) if INDEX_INFO.exists() else {}
-    return {"status": "ok" if info else "no_index", "chunks": get_collection().count(),
-            "model": settings.groq_model, "index_built": info.get("built_at")}
+    out = {"status": "ok" if info else "no_index", "model": settings.groq_model,
+           "index_built": info.get("built_at"), "groq_key_set": bool(settings.groq_api_key)}
+    try:
+        warm_up()
+        out["chunks"] = get_collection().count()
+    except Exception as exc:  # report the failure instead of a bare 500
+        log.exception("health check failed")
+        out.update(status="error", error=f"{type(exc).__name__}: {exc}")
+    return out
 
 
 @app.get("/")

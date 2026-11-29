@@ -34,7 +34,9 @@ def _chroma_dir() -> Path:
 
 @lru_cache(maxsize=1)
 def _client():
-    return chromadb.PersistentClient(path=str(_chroma_dir()))
+    # Telemetry off: no usage events to a third party, and no ID file written to $HOME.
+    return chromadb.PersistentClient(path=str(_chroma_dir()),
+                                     settings=chromadb.Settings(anonymized_telemetry=False))
 
 
 def get_collection():
